@@ -1,0 +1,127 @@
+---
+title: Review for the final exam
+echo: false
+format:
+  html:
+    page-layout: article
+    toc: true
+    crossrefs-hover: false
+  pdf:
+    mainfont: "Times New Roman"
+    output-file: "FinalReview.pdf"
+    include-in-header:
+      text: |
+        \usepackage[top=0.5in, bottom=0.5in]{geometry}
+        \pagenumbering{gobble}
+---
+
+Our class final exams are set according to [UNCA's Final Exam Schedule](https://drive.google.com/file/d/1bMJDZPsmWnNb4g1PvSBzZKRXW6YC82bw/view){target=_blank}. According to that schedule,
+
+- The 8:00 AM section's final will be on Friday, December 4 from 8:00-10:30 and 
+- The 9:30 PM section's final will on Monday, December 7 also from 8:00-10:30.
+
+This problem sheet consists primarily of problems right off of past exams, together with a few new problems. You should treat this review sheet like the past review sheets. The final exam will have significant similarities to this review sheet so, if you can do well on this review sheet, you should be able to do well on the final.
+
+*Please* study for the final! Don't just look at the review sheet and figure that you already know how to do the problems. In my experience, final exams can have a significant impact on final grades.
+
+## Exam 1
+
+3. Quickly evaluate the following limits. You need only write down the answers.
+
+   a) $\displaystyle \lim_{x\to2}\frac{x^2 + 4}{x+2}$
+   b) $\displaystyle \lim_{x\to-2^-}\frac{x^2 + 4}{x+2}$
+   c) $\displaystyle \lim_{x\to-2^+}\frac{x^2 + 4}{x+2}$
+   d) $\displaystyle \lim_{x\to-2}\frac{x^2 + 4}{x+2}$
+   e) $\displaystyle \lim_{x\to\infty}\frac{2x^2+x+5}{3x^2+1}$
+
+<!-- Number break -->
+
+4. Evaluate the limit below.  
+   Be sure to write out your solution fully and clearly using correct mathematical notation. Your final answer should be clearly indicated.
+   $$\lim_{x\to3}\frac{x-3}{x^2-x-6}.$$
+
+
+5. The graph of the function $f$ is shown in the top part of @fig-sketch. Sketch the graph of $f'$ on the axes provided below the graph of $f$.
+
+
+6. Find the derivatives of the following functions using the basic differentiation rules that we've learned so far.
+
+   a. $\displaystyle f(x) = x^3 - 3x^2 + 5x - 1$
+   b. $\displaystyle f(x) = \sqrt{x} + \frac{1}{x}$
+   c. $\displaystyle f(x) = \frac{x^4 - x^2 + 1}{x^2}$
+   d. $\displaystyle f(x) = x^2(x^4 - x^2 + 1)$  
+
+
+7. Find the derivative of the function $f$ below, *using the definition of the derivative*.
+   $$f(x) = x^3 - 2x.$$
+   Be sure to write out your solution fully and clearly using correct mathematical notation. Your final answer should be clearly indicated.
+
+\newpage 
+
+## Exam 2
+
+2. Use the differentiation rules to compute the derivatives of the following functions.  
+   a) $\displaystyle f(x) = xe^{-x^2}$
+   b) $\displaystyle f(x) = \ln(x^3)$
+   c) $\displaystyle f(x) = \frac{\sin(x)}{x^2+1}$
+   d) $\displaystyle f(x) = \arcsin(x^3) + \arctan(4x)$
+
+<!-- Number break -->
+
+5. Use the fundamental limit $\displaystyle \lim_{\theta\to0} \sin(\theta)/\theta = 1$ to compute 
+$$\lim_{x\to0}\frac{\sin^2(3x)}{x^2}.$$
+
+   Be sure to explain your answer in terms of the fundamental limit.
+
+## Exam 3
+
+1. Let $f(x) = x^2 - 9$. 
+
+   a. Write down the Newton's method iteration function $N(x)$ for $f$.
+   b. Apply $N(x)$ to take two Newton steps from $x_0 = 1$.
+   c. Suppose you continue this process ad infinitum. What is the limit of the resulting sequence?
+
+2. The graph of $f(x) = e^{-x^2/2}$ is shown in @fig-normal_inflection below. Find the exact coordinates of any inflection points that you see.
+
+3. I have $1600\,\text{cm}^2$ of material to build a box with a square base and an open top. What is the volume of the largest box that I can build?
+
+<!-- Number break -->
+
+6. The complete graph of a function $f$ is shown below in @fig-piecewise_integral. Evaluate 
+$$
+\int_{-3}^3 f(x) \, dx.
+$$
+
+7. An object is thrown off an $80$ ft tall cliff with an initial vertical velocity of $40$ ft/s. Starting with an expression for $y''(t)$, derive the function $y(t)$ that describes the height of the object as a function of time $t$.  
+   *Note the explicit instructions to start with $y''$, which is a bit different from the statement on the exam. Thus, you do need to use anti-differentiation on this problem.*
+
+8. Evaluate the following definite and indefinite integrals.  
+   If you use $u$-substitution on a definite integral, then be sure to change the bounds of integration!
+
+    a. $\displaystyle \int (4x^3 + x - 2) \, dx$
+    b. $\displaystyle \int_0^2 e^x \, dx$
+    c. $\displaystyle \int x^2\sin(x^3 + 1) \, dx$
+    d. $\displaystyle \int_0^{2} x e^{-x^2} \, dx$
+
+## Normal $u$-substitution
+
+1. Use $u$-substitution to onvert the following normal integrals to *standard* normal integrals:
+
+   a. $\displaystyle \frac{1}{\sqrt{18\pi}} \int_0^8 e^{-(x-1)^2/18}.$
+   b. $\displaystyle \frac{1}{\sqrt{\pi/2}} \int_2^5 e^{-2(x-3)^2}.$
+
+## Figures
+
+::: {#fig-sketch layout-ncol=1 fig-alt="The graph of a function, together with an empty pair of axes for problem 5 from exam 1"}
+![](figures/piecewise_for_derivative_sketch.png){width=5in .responsive-raster fig-align="center" fig-alt="The graph of a piecewise-defined function, to be used as the basis for sketching its derivative."}
+
+\vspace{0.2in}
+
+![](figures/axes_for_derivative_sketch.png){.responsive-raster width=5in fig-align="center" fig-alt="Blank coordinate axes, for sketching the derivative of the function shown above."}
+
+The graph of a function, together with an empty pair of axes for problem 5 from exam 1 
+:::
+
+![The graph of $f(x) = e^{-x^2/2}$ for problem 2 from exam 3](./figures/normal_inflection.png){#fig-normal_inflection .responsive-raster width=600px fig-pos="H" fig-alt="The graph of $f(x) = e^{-x^2/2}$"}
+
+![The complete graph of a function for problem 6 from exam 3](./figures/piecewise_integral.png){#fig-piecewise_integral .responsive-raster width=550px fig-alt="The complete graph of a function"}
