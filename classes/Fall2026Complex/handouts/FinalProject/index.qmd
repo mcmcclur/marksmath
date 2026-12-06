@@ -1,0 +1,88 @@
+---
+title: Final exploration on Complex Dynamics
+echo: false 
+# export-svg-figures: true
+format:
+  html:
+    page-layout: article
+    toc: true
+    crossrefs-hover: false 
+  pdf:
+    output-file: FinalExploration.pdf
+    include-in-header:
+      text: |
+        \pagenumbering{gobble}
+        \usepackage[bottom=0.1in, top=0.5in]{geometry}
+---
+
+::: {style="font-size:80%; font-style: italic"}
+`\footnotesize `{=latex}*This is your final project for the class. You should receive a private message from me via our WriteTech forum soon. You will submit your responses via the forum by responding to that message.*`\normalsize`{=latex}
+:::
+
+These questions deal with the quadratic family of functions. That is, we study the family
+$$f_c(z) = z^2 + c$$
+and we are interested in the dynamics of $f_c$. We often illustrate those dynamics using the Julia set of $f_c$, possibly with an orbit superimposed. We sometimes use the Mandelbrot set to guide us in our selection of values of $c$ so that the corresponding dynamics of $f_c$ might have this or that behavior. Of course, we have this tool to aid us in this exploration:  
+https://marksmath.org/visualization/math/MandelbrotJuliaExplorer/
+
+@fig-explorer, for example, illustrates the use of this tool to generate the filled Julia set for a period 51 parameter $c$ that lies just off the main cardioid. In part (a), we see where that parameter lies within the full Mandelbrot set.  Part (b), shows more detail of the region where that lies.
+
+For this little project, you're going to generate a few images like that, grab screenshots and send that to me with descriptions of the process.
+
+:::: {.content-visible when-format="html"}
+::: {#fig-explorer}
+::: {.light-content}
+![(a) Full Mandelbrot set](./figures/explorer-light.png){fig-alt="Screenshot of the Mandelbrot and Julia set explorer app showing the full Mandelbrot set."}
+:::
+
+::: {.dark-content}
+![(a) Full Mandelbrot set](./figures/explorer-dark.png){fig-alt="Screenshot of the Mandelbrot and Julia set explorer app showing the full Mandelbrot set."}
+:::
+
+::: {.light-content}
+![(b) Mandelbrot detail](./figures/explorer-detail-light.png){fig-alt="Screenshot of the Mandelbrot and Julia set explorer app zoomed into a detail of the Mandelbrot set."}
+:::
+
+::: {.dark-content}
+![(b) Mandelbrot detail](./figures/explorer-detail-dark.png){fig-alt="Screenshot of the Mandelbrot and Julia set explorer app zoomed into a detail of the Mandelbrot set."}
+:::
+
+The Mandelbrot and Julia set explorer app.
+:::
+::::
+
+:::: {.content-visible when-format="pdf"}
+::: {#fig-explorer}
+![Full Mandelbrot set](./figures/explorer-light.png){#fig-explorer-a fig-alt="Screenshot of the Mandelbrot and Julia set explorer app showing the full Mandelbrot set."}
+
+![Mandelbrot detail](./figures/explorer-detail-light.png){#fig-explorer-b fig-alt="Screenshot of the Mandelbrot and Julia set explorer app zoomed into a detail of the Mandelbrot set."}
+
+The Mandelbrot and Julia set explorer app.
+:::
+::::
+
+
+## The problems
+
+In all these problems you will find a parameter $c$ within the Mandelbrot set that satisfies some attractive condition. In addition to any specific explanation requested in the problem, you should include one or two screenshots like the ones shown in @fig-explorer. In most cases and if done correctly, the period of the orbit should be displayed next to the $z_0=0$ below the Julia set. The deeper the zoom, the harder that can be to manage, though.
+
+1. Use [some SageMath code](https://marksmath.org/visualization/math/MandelbrotJuliaExplorer/#:~:text=some%20SageMath%20code){target=_blank} to find a complex parameter of period 6 whose real part is as small as possible.  
+Your response should include:  
+   a. The numeric value of $c$ and
+   b. A single screenshot of the Mandelbrot explorer app that shows your set in detail.
+
+
+2. Find a bulb of period 13 off the main cardioid of the Mandelbrot set. There are 12 of these and you should be able to find one by simple exploration. This might be easier, if you use the fact that [13 is a Fibonacci number](https://en.wikipedia.org/wiki/Mandelbrot_set#Fibonacci_sequence_in_the_Mandelbrot_set){target=_blank}.  
+Your response should include:
+
+   a. The numeric value of $c$,
+   b. An explanation of how you found that point, and
+   c. A single, full Mandelbrot screenshot as described above.
+
+3. Find an attractive parameter of period $117$ that is in close proximity to the parameter of period $13$ that you found in problem 2. To do so, you should probably factor $117$ as
+$$117 = 3^2 \times 13.$$
+Your response should include:
+
+   a. The numeric value of $c$,
+   b. An explanation of how you used the factorization to find the value, and
+   c. A single screenshot of the Mandelbrot explorer app that shows your set in detail.
+
