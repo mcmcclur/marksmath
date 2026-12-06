@@ -1,0 +1,206 @@
+---
+title: "Mandelbrot and Julia set explorer"
+format:
+  html:
+    css: [explorer.css, /styles/sage-styles.css]
+    include-in-header:
+      text: |
+        <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+        <script>sagecell.makeSagecell({"inputLocation": ".sage"});</script>
+resources:
+  - explorer.js
+  - escape-renderer.js
+  - escape-worker.js
+---
+
+This little web app allows you to explore the relationship between quadratic Julia sets and the Mandelbrot set. You can click the Mandelbrot set on the left to choose a value of $c\in\mathbb{C}$. That specifies a function $f_c(z)=z^2+c$ and the filled Julia set for that function should appear on the right. You can hover over that Julia set image to specify an initial point $z_0$; the orbit of $z_0$ under the iteration of $f_c$ will then appear. 
+
+In addition, you can select a region with your mouse in the Mandelbrot set to zoom in. That allows you to examine the Julia sets corresponding to the more intricate part of the Mandelbrot set.
+
+```{=html}
+<div id="mj-explorer">
+  <form id="mj-view" class="mj-controls mj-view" aria-label="Explorer view">
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="mj-reset">Reset</button>
+    <label>Mandel iterations
+      <select id="mj-limit">
+        <option selected>50</option>
+        <option>100</option>
+        <option>250</option>
+        <option>500</option>
+        <option>1000</option>
+        <option>2500</option>
+        <option>5000</option>
+        <option>8000</option>
+        <option>12000</option>
+        <option>Auto</option>
+      </select>
+    </label>
+    <label>Julia iterations
+      <select id="mj-j-limit">
+        <option>50</option>
+        <option selected>100</option>
+        <option>250</option>
+        <option>500</option>
+        <option>1000</option>
+      </select>
+    </label>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="mj-download" disabled>Download</button>
+  </form>
+  <div class="mj-planes">
+    <section aria-label="Mandelbrot set">
+      <div class="mj-plane" id="mj-m">
+        <canvas aria-label="Mandelbrot parameter plane"></canvas>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mj-parameter" r=".85"/><rect class="mj-selection" width="0" height="0"/></svg>
+      </div>
+    </section>
+    <section aria-label="Filled Julia set">
+      <div class="mj-plane" id="mj-j" tabindex="0" aria-label="Julia plane. Use arrow keys to move the orbit seed.">
+        <canvas aria-label="Filled Julia set for the selected parameter"></canvas>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g class="mj-orbit"></g></svg>
+      </div>
+    </section>
+  </div>
+  <div class="mj-controls">
+    <form>
+      <label for="mj-c"><i>c</i> =</label>
+      <input id="mj-c" value="0" spellcheck="false" autocomplete="off" required>
+    </form>
+    <label><input id="mj-critical" type="checkbox"> Show critical orbit</label>
+    <div class="mj-readout" id="mj-seed"></div>
+  </div>
+</div>
+<script type="module" src="explorer.js"></script>
+```
+
+## Hyperbolic components
+
+The main portion of the Mandelbrot set seems to consist of one main cardioid surrounded by a bunch of circles. Branching off the circles are more circles and so on. 
+
+There seems to be more though, attached by a bunch of filaments. Spread throughout those filaments are what appear to be a bunch of smaller copies of the whole set. 
+
+This is not a mirage. There are in fact,
+
+- A main cardioid that we can parameterize exactly,
+- A disk of radius $1/4$ centered at $c=-1$,
+- Infinitely many slightly distorted disks attached to the main cardioid
+  - each with infinitely many more slightly distorted disks attached, and
+- Infinitely many slightly distorted copies of the whole thing spread throughout.
+
+### Super attractive orbits
+
+An orbit of $f$ with period $n$ is called super-attractive if the points in the orbit are super-attractive fixed points of $f^n_c$. 
+
+For example, the points $0\to-1\to0$ form a super attractive orbit of period 2 for $f_{-1}$ since
+$$f_{-1}(f_{-1}(z)) = (z^2 - 1)^2 - 1$$
+and
+$$\frac{d}{dz}f_{-1}^2(z) = 2(z^2-1)\times2z.$$
+Note that, if we plug in $z=0$ or $z=-1$, we get 0; thus both points are super-attractive fixed points of $f_{-1}^2$.
+
+### Finding super attractive orbits
+
+Suppose that $z_0 \to z_1 \to z_2 \to \cdots \to z_{n-1}$ forms an orbit of period $n$ for $f_c$. Then, the orbit is super-attractive iff $z_k=0$ for some $k$. To see this, simply compute the derivative:
+
+$$
+(f_c(f_c(\cdots(f_c(z_0)))))' = f_c'(f_c(\cdots(f_c(z_0))))f_c'(\cdots(f_c(z_0)))\cdots f_c'(z_0) = f_c'(z_{n-1})f_c'(z_{n-2})\cdots f_c'(z_0).
+$$
+
+This equals zero precisely when $f_c'(z_k)=0$ for some $k$, which implies that $z_k=0$.
+
+This gives us a nice algebraic test to search for super-attractive orbits. Simply solve
+$$(f_c^n)'(0)=0 \text{ for } c.$$
+
+### Example
+
+Let's find the period 3 components. We'll do so by computing 
+$$f_c^3(z) = ((z^2+c)^2 + c)^2 + c$$
+and then computing 
+$$f_c^3(0) = (c^2 + c)^2 + c = c \left(c^3+2c^2+c+1\right).$$
+The roots of that irreducible cubic are exactly the period 3 parameters. We get $c=1$ as a byproduct, since $1|3$. If we tried to find the period 6 parameters, we would get the period 1, 2, and 3 parameters as byproducts again.
+
+Here's some SageMath code to find those parameters. Note that you can specify $n$ and it should work for n up to 10 or so. It can take a while, though.
+
+<div class="sage">
+<script type="text/x-sage">
+from time import time
+
+# Orbit length
+n = 3
+
+var('z,c')
+f(z) = z^2 + c
+F(z) = z
+t = time()
+for i in range(n):
+    F(z) = f(F(z))
+p = F(0).factor_list()[0][0]
+roots = p.roots(ring=ComplexField(64), multiplicities=False)
+print(f"Found {len(roots)} orbits of period {n} in {time()-t} seconds")
+if n>3 and (-1.9 < roots[0] or roots[0] < -2):
+    print("Results look suspect. Consider increasing precision of the ComplexField.")
+[N(r) for r in roots]
+</script>
+</div>
+
+## Parameterizing the main components
+
+As it turns out, we can parameterize the two largest components of the Mandelbrot set, namely the main cardioid and the period 2 disk.
+
+### The main cardioid
+
+Inside the main cardioid, we have 
+$$
+f_c(z) = z \text{ and } |f_c'(z)| < 1.
+$$
+Thus, *on* the main cardioid, we have
+$$
+f_c(z) = z \text{ and } |f_c'(z)| = 1.
+$$
+Of course, the numbers with absolute value 1 are exactly those numbers of the form $e^{2\pi i t}$. Thus, we can write this system as
+$$
+f_c(z) = z \text{ and } f_c'(z) = e^{2\pi i t}.
+$$
+Since $f_c(z) = z^2+c$ and $f_c'(z) = 2z$, we get
+$$
+z^2+c = z \text{ and } 2z = e^{2\pi i t}.
+$$
+Solving the second equation for $z$, we get $z=e^{2\pi i t}/2$. Plugging that back into the first and solving for $c$, we get
+$$c = e^{2\pi i t}/2 - e^{4\pi i t}/4.$$
+That is a parameterization of the cardioid that we see. We can demonstrate this by plotting it with the computer. We might as well solve the system on the computer too and, as a bonus, we'll set up, solve, and plot the second order equation as well. That is, we'll solve and plot period two disk using the system
+$$
+\begin{aligned}
+(z^2 + c)^2 + c &= z \\
+2(z^2+c)\times2c & = e^{2\pi i t}.
+\end{aligned}
+$$
+
+<div class="sage">
+<script type="text/x-sage">
+var('z,c')
+var('t', domain='real')
+sol0 = solve([z^2 + c == z, 2*z == exp(2*pi*i*t)], [z,c], solution_dict=True)
+sol1 = solve([(z^2+c)^2+c == z, 4*(z^2 + c)*z == exp(2*pi*i*t)], [z,c], solution_dict=True)
+
+c0(t) = sol0[0][c]
+pretty_print(c0(t))
+c1(t) = sol1[0][c]
+pretty_print(c1(t))
+
+parametric_plot(
+    (c0(t).real(), c0(t).imag()),
+    (t, 0, 1),
+    aspect_ratio=1
+) + parametric_plot(
+    (c1(t).real(), c1(t).imag()),
+    (t, 0, 1),
+    aspect_ratio=1
+)
+</script>
+</div>
+
+
+## More
+
+There's so much more! Here are a couple of posts on Stackexchange, for example:
+
+- [Finding mini mandelbrots](https://math.stackexchange.com/questions/1093525/)
+- [Finding the location of an image in the Mandelbrot set](https://math.stackexchange.com/questions/404066/)
